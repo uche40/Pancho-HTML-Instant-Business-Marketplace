@@ -1,0 +1,118 @@
+{
+  "app": {
+    "name": "Pancho Instant Business Marketplace v2",
+    "description": "A lightweight, portable “Instant Business / Partner Network” app that lets partners browse ready-made businesses, copy/embed/share them, have views tracked, and view a partner dashboard showing tracked embed locations and summary metrics.",
+    "productionOrigin": "https://mypancho.com"
+  },
+  "theme": {
+    "colors": {
+      "brand-primary": "#007bff",
+      "brand-secondary": "#28a745",
+      "brand-dark-gray": "#495057",
+      "light-bg": "#f8f9fa",
+      "light-card": "#ffffff",
+      "light-border": "#dee2e6",
+      "text-primary": "#212529",
+      "text-secondary": "#6c757d"
+    }
+  },
+  "config": {
+    "filterLocations": ["Online", "USA", "Africa"]
+  },
+  "lang": {
+    "common": {
+      "loading": "Loading...",
+      "copy": "Copy",
+      "copyCode": "Copy Code",
+      "copyText": "Copy Text",
+      "copied": "Copied ✓",
+      "profit": "Profit",
+      "conversion": "Conversion",
+      "priceRange": "Price Range"
+    },
+    "auth": {
+      "accessRequiredTitle": "Affiliate Access Required",
+      "accessRequiredMessage": "To access the Pancho Instant Business Marketplace, please log in using the links on the homepage.",
+      "testLoginButton": "Test Login (aff=8)"
+    },
+    "browsePage": {
+      "searchPlaceholder": "Search businesses...",
+      "allCategories": "All Categories",
+      "allTypes": "All Types",
+      "allLocations": "All Locations",
+      "noResultsTitle": "No businesses found",
+      "noResultsMessage": "Try adjusting your search or filters."
+    },
+    "dashboardPage": {
+      "title": "Dashboard",
+      "welcomeMessage": "Welcome back, here's a summary of your performance.",
+      "totalViews": "Total Views",
+      "businessesPromoted": "Businesses Promoted",
+      "topTrafficSource": "Top Traffic Source",
+      "totalEarnings": "Total Earnings (est.)",
+      "defaultEarningsValue": "$0.00",
+      "detailedViewLog": "Detailed View Log",
+      "tableHeaderBusiness": "Business",
+      "tableHeaderTrafficSource": "Traffic Source",
+      "tableHeaderViews": "Views",
+      "tableHeaderLastView": "Last View",
+      "noViewsTracked": "No views tracked yet. Embed a business to get started!",
+      "topPerformingBusinesses": "Top Performing Businesses",
+      "noPerformanceData": "No performance data available yet.",
+      "viewsUnit": "views"
+    },
+    "embedPage": {
+      "businessNotFound": "Business not found."
+    },
+    "businessCard": {
+      "infoTooltip": {
+        "businessType": "Business Type",
+        "websiteType": "Website Type",
+        "responsiveDesign": "Responsive Design",
+        "nicheCategory": "Niche/Category",
+        "preconfiguredFor": "Pre-configured For",
+        "siteSetup": "Site Setup",
+        "profitMargin": "Profit Margin",
+        "conversionRate": "Conversion Rate",
+        "priceRange": "Price Range"
+      },
+      "publishTooltip": {
+        "title": "Publish & Embed",
+        "description": "Publish this business on your website using our embed code, or simply download a complete HTML file of the website. This is a great option if you want to host the business website directly on your own domain. All views are tracked to your unique partner account."
+      },
+      "copyLinkTooltip": {
+        "title": "Copy Your Sharable Link",
+        "description": "Copy your unique link. Share it anywhere to send visitors to the business website and get credit for the referral."
+      },
+      "previewTooltip": {
+        "title": "Preview Your Business Website",
+        "description": "See exactly what your visitors will see. This opens your unique partner website in a new tab for you to preview."
+      }
+    },
+    "publishModal": {
+      "title": "Marketing Kit",
+      "subtitle": "Promotional tools for",
+      "tabShare": "Share Links",
+      "tabEmbed": "Embed & Download",
+      "tabSwipe": "Swipe Copy",
+      "shareLinkTitle": "Your Unique Sharable Link",
+      "shareLinkDescription": "Share this link to track visitors and referrals.",
+      "shareSocialTitle": "Share Directly on Social Media",
+      "shareOn": "Share on",
+      "postOn": "Post on",
+      "pinOn": "Pin on",
+      "embedCodeTitle": "Embed Code for Your Website",
+      "embedCodeDescription": "Copy and paste this code into your website's HTML.",
+      "hostOwnDomainTitle": "Host on Your Own Domain",
+      "hostOwnDomainDescription": "Download a simple HTML file of the business website. This is a perfect option if you want to upload it directly to your own hosting and use your own domain name.",
+      "downloadHtmlButton": "Download HTML File",
+      "fileDownloadSuccess": "HTML file download started!",
+      "linkCopiedSuccess": "Link copied to clipboard!",
+      "embedCopiedSuccess": "Embed Code copied to clipboard!",
+      "textCopiedSuccess": "Text copied to clipboard!"
+    },
+    "toast": {
+      "linkCopied": "Link copied to clipboard!"
+    }
+  }
+}

@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pancho Instant Business Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-white: 255 255 255;
+            --color-black: 0 0 0;
+            --color-slate-50: 248 250 252;
+            --color-slate-100: 241 245 249;
+            --color-slate-200: 226 232 240;
+            --color-slate-300: 203 213 225;
+            --color-slate-400: 148 163 184;
+            --color-slate-500: 100 116 139;
+            --color-slate-600: 71 85 105;
+            --color-slate-700: 51 65 85;
+            --color-slate-800: 30 41 59;
+            --color-slate-900: 15 23 42;
+            --color-green-500: 34 197 94;
+            --color-red-500: 239 68 68;
+            --color-sky-500: 14 165 233;
+            --color-indigo-500: 99 102 241;
+            --color-purple-500: 139 92 246;
+            --color-pink-500: 236 72 153;
+        }
+
+        /* Animations */
+        @keyframes fade-in-scale {
+          from {
+            transform: scale(0.95);
+            opacity: 0;
+          }
+          to {
+            transform: scale(1);
+            opacity: 1;
+          }
+        }
+        .animate-fade-in-scale {
+          animation: fade-in-scale 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        @keyframes slide-in-right {
+          from {
+            transform: translateX(100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+        @keyframes slide-out-right {
+          from {
+            transform: translateX(0);
+            opacity: 1;
+          }
+          to {
+            transform: translateX(100%);
+            opacity: 0;
+          }
+        }
+        .animate-slide-in-right {
+          animation: slide-in-right 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        .animate-slide-out-right {
+          animation: slide-out-right 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        /* Base Styles */
+        html {
+            font-size: 13.8px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: rgb(var(--color-background));
+            color: rgb(var(--color-text-primary));
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Layout & Containers */
+        #app {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .main-content {
+            flex-grow: 1;
+        }
+        .container {
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        @media (min-width: 640px) { .container { max-width: 640px; padding-left: 2rem; padding-right: 2rem; } }
+        @media (min-width: 768px) { .container { max-width: 768px; } }
+        @media (min-width: 1024px) { .container { max-width: 1024px; } }
+        @media (min-width: 1280px) { .container { max-width: 1280px; } }
+        @media (min-width: 1536px) { .container { max-width: 1536px; } }
+
+        /* Marketplace Title */
+        .marketplace-title {
+            font-size: 1.875rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: rgb(var(--color-text-primary));
+        }
+        .edit-icon {
+            color: rgb(var(--color-text-muted));
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+        }
+        .edit-icon:hover {
+            color: rgb(var(--color-text-primary));
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgb(var(--color-border));
+        }
+         @media (max-width: 768px) {
+            .filter-bar {
+                padding: 1.5rem 1rem;
+            }
+        }
+        .filter-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            max-width: 1536px;
+            margin: 0 auto;
+        }
+        .filter-group {
+            position: relative;
+        }
+        .filter-group-grow {
+            flex-grow: 1;
+            min-width: 200px;
+        }
+        .filter-icon {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgb(var(--color-text-muted));
+            pointer-events: none;
+        }
+        .filter-input, .filter-select {
+            height: 44px;
+            padding: 0.625rem 0.75rem 0.625rem 2.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            color: rgb(var(--color-text-primary));
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+            font-family: inherit;
+        }
+        .filter-input:focus, .filter-select:focus {
+            outline: none;
+            border-color: rgb(var(--color-brand-primary));
+            box-shadow: 0 0 0 3px rgba(var(--color-brand-primary), 0.2);
+        }
+        .filter-input {
+            width: 100%;
+            background-color: rgb(var(--color-surface));
+            border: 1px solid rgb(var(--color-border));
+        }
+        .filter-select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 160px;
+            border: 1px solid rgb(var(--color-border));
+            background-color: rgb(var(--color-surface));
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right .75rem center;
+            background-repeat: no-repeat;
+            background-size: 1.25em;
+            padding-right: 2.5rem;
+            cursor: pointer;
+        }
+
+        /* Business Grid */
+        .business-grid {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+        @media (min-width: 640px) { .business-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 768px) { .business-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (min-width: 1024px) { .business-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        @media (min-width: 1280px) { .business-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+        @media (min-width: 1536px) { .business-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+        
+        /* Business Card */
+        .business-card {
+            background-color: rgb(var(--color-surface));
+            border: 1px solid rgb(var(--color-border));
+            border-radius: 0.75rem;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .business-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+        .card-image-container {
+            position: relative;
+            height: 10rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1rem;
+            color: rgb(var(--color-white));
+        }
+        .card-image-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 60%);
+            z-index: 1;
+        }
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .card-header-on-image {
+            position: relative;
+            z-index: 2;
+        }
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+        .card-subtitle {
+            font-size: 0.875rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+            margin-top: 0.25rem;
+        }
+        .card-content {
+            padding: 1rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgb(var(--color-border));
+        }
+        .stat-item > div:first-child {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: rgb(var(--color-brand-secondary));
+        }
+        .stat-item > div:nth-child(2) {
+            font-size: 0.75rem;
+            color: rgb(var(--color-text-muted));
+            text-transform: uppercase;
+            margin-top: 0.125rem;
+        }
+         .stat-item.price > div:first-child {
+             color: rgb(var(--color-text-primary));
+         }
+
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        .card-button-circular {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgb(var(--color-background-muted));
+            color: rgb(var(--color-text-secondary));
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .card-button-circular:hover, .card-button-circular.active {
+            background-color: rgb(var(--color-brand-primary));
+            color: rgb(var(--color-brand-primary-text));
+        }
+        
+        /* Tooltip */
+        .tooltip-container {
+            position: relative;
+        }
+        .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-0.5rem);
+            background-color: rgb(var(--color-slate-800));
+            color: rgb(var(--color-white));
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+            z-index: 10;
+        }
+        .tooltip-container:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(-0.75rem);
+        }
+        .tooltip-info {
+            white-space: normal;
+            width: 300px;
+            background-color: rgb(var(--color-slate-900));
+            padding: 0;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            text-align: left;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: calc(100% + 10px);
+        }
+        .tooltip-info-header {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid rgb(var(--color-slate-700));
+        }
+        .tooltip-info-title { font-weight: 600; font-size: 1rem; display: block; }
+        .tooltip-info-subtitle { font-size: 0.875rem; color: rgb(var(--color-slate-400)); }
+        .tooltip-info-body { padding: 1rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem 1rem; }
+        .tooltip-info-item { display: flex; flex-direction: column; }
+        .tooltip-info-label { font-size: 0.75rem; color: rgb(var(--color-slate-400)); text-transform: uppercase; }
+        .tooltip-info-value { font-weight: 500; color: rgb(var(--color-white));}
+        
+        .tooltip.tooltip-descriptive {
+            white-space: normal;
+            width: 280px;
+            text-align: left;
+            line-height: 1.4;
+            padding: 0.75rem;
+        }
+        .tooltip-descriptive .tooltip-title {
+            font-weight: 600;
+            color: rgb(var(--color-white));
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 0.875rem;
+        }
+        .tooltip-descriptive .tooltip-description {
+            font-size: 0.8rem;
+            color: rgb(var(--color-slate-300));
+        }
+
+        /* Modal */
+        #modal-container {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 50;
+        }
+        #modal-container.hidden {
+            display: none;
+        }
+        .modal-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(var(--color-black), 0.5);
+            animation: fade-in-scale 0.3s ease-out forwards;
+        }
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgb(var(--color-surface));
+            border-radius: 0.75rem;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: fade-in-scale 0.3s ease-out forwards;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgb(var(--color-border));
+        }
+        .modal-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+        .modal-close-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: rgb(var(--color-text-muted));
+        }
+        .modal-close-btn:hover {
+            color: rgb(var(--color-text-primary));
+        }
+        .modal-body {
+            padding: 1.5rem;
+        }
+        .modal-tabs {
+            display: flex;
+            border-bottom: 1px solid rgb(var(--color-border));
+            margin-bottom: 1.5rem;
+        }
+        .modal-tab-btn {
+            padding: 0.75rem 1rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: rgb(var(--color-text-secondary));
+            margin-bottom: -1px;
+        }
+        .modal-tab-btn.active {
+            border-color: rgb(var(--color-brand-primary));
+            color: rgb(var(--color-brand-primary));
+        }
+        .modal-tab-content {
+            display: none;
+        }
+        .modal-tab-content.active {
+            display: block;
+        }
+        .share-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .share-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            border: 1px solid rgb(var(--color-border));
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        .share-btn:hover {
+            background-color: rgb(var(--color-background-muted));
+        }
+        .share-btn svg {
+            margin-right: 0.5rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+        .code-block {
+            background-color: rgb(var(--color-background-muted));
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            font-size: 0.875rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+            border: 1px solid rgb(var(--color-border));
+        }
+        .swipe-item {
+            border: 1px solid rgb(var(--color-border));
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .swipe-item p {
+            margin-bottom: 1rem;
+            color: rgb(var(--color-text-secondary));
+        }
+        .swipe-item strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: rgb(var(--color-text-primary));
+        }
+
+        /* Toast Notifications */
+        #toast-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .toast {
+            background-color: rgb(var(--color-slate-800));
+            color: rgb(var(--color-white));
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slide-in-right 0.5s forwards;
+        }
+        .toast.success { border-left: 4px solid rgb(var(--color-green-500)); }
+        .toast.error { border-left: 4px solid rgb(var(--color-red-500)); }
+        .toast.slide-out {
+            animation: slide-out-right 0.5s forwards;
+        }
+        
+        /* Dashboard */
+        .dashboard-grid {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+        @media (min-width: 1024px) {
+            .dashboard-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; }
+        }
+        .stat-card {
+            background-color: rgb(var(--color-surface));
+            border: 1px solid rgb(var(--color-border));
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+        .stat-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        .stat-card-title { font-size: 0.875rem; font-weight: 500; color: rgb(var(--color-text-secondary)); }
+        .stat-card-value { font-size: 1.875rem; font-weight: 700; color: rgb(var(--color-text-primary)); }
+        .dashboard-section {
+            background-color: rgb(var(--color-surface));
+            border: 1px solid rgb(var(--color-border));
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+        @media (min-width: 1024px) {
+            .dashboard-section-top { grid-column: span 2 / span 2; }
+            .dashboard-section-log { grid-column: span 3 / span 3; }
+        }
+        .dashboard-section-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
+        .progress-bar-container { width: 100%; background-color: rgb(var(--color-background-muted)); border-radius: 9999px; height: 0.5rem; }
+        .progress-bar { background-color: rgb(var(--color-brand-primary)); height: 100%; border-radius: 9999px; }
+        .log-table { width: 100%; border-collapse: collapse; }
+        .log-table th, .log-table td { text-align: left; padding: 0.75rem; border-bottom: 1px solid rgb(var(--color-border)); }
+        .log-table th { color: rgb(var(--color-text-secondary)); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; }
+        .log-table td { font-size: 0.875rem; }
+
+        /* Generic utilities */
+        .text-center { text-align: center; }
+        .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+        .text-muted { color: rgb(var(--color-text-muted)); }
+        .font-bold { font-weight: 700; }
+        .text-2xl { font-size: 1.5rem; }
+        .mt-4 { margin-top: 1rem; }
+        .max-w-md { max-width: 28rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .gap-2 { gap: 0.5rem; }
+        .mt-8 { margin-top: 2rem; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.625rem 1.25rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background-color: rgb(var(--color-brand-primary));
+            color: rgb(var(--color-brand-primary-text));
+            border-color: rgb(var(--color-brand-primary));
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+    </style>
+    <style id="theme-styles"></style>
+</head>
+<body>
+    <div id="app"></div>
+    <div id="toast-container"></div>
+    
+    <script>
+        // --- 1. GLOBAL STATE & CONFIG ---
+        const state = {
+            settings: null,
+            businesses: [],
+            filteredBusinesses: [],
+            filters: {
+                search: '',
+                category: 'all',
+                type: 'all',
+                location: 'all',
+            },
+            toasts: [],
+        };
+
+        // --- 2. SERVICES ---
+        const trackingService = {
+            getTrackingData: (partnerId) => {
+                const data = localStorage.getItem(`tracking_${partnerId}`);
+                return data ? JSON.parse(data) : { views: [], total_views: 0 };
+            },
+            saveTrackingData: (partnerId, data) => {
+                localStorage.setItem(`tracking_${partnerId}`, JSON.stringify(data));
+            },
+            trackView: (businessId, partnerId) => {
+                if (!partnerId) partnerId = 'default';
+                const data = trackingService.getTrackingData(partnerId);
+                data.views.push({ business_id: businessId, timestamp: new Date().toISOString() });
+                data.total_views = (data.total_views || 0) + 1;
+                trackingService.saveTrackingData(partnerId, data);
+            },
+            getStats: (partnerId) => {
+                 if (!partnerId) partnerId = 'default';
+                const data = trackingService.getTrackingData(partnerId);
+                const viewsByBusiness = data.views.reduce((acc, view) => {
+                    acc[view.business_id] = (acc[view.business_id] || 0) + 1;
+                    return acc;
+                }, {});
+                
+                const sortedBusinesses = Object.entries(viewsByBusiness)
+                    .map(([id, views]) => ({ id, views }))
+                    .sort((a, b) => b.views - a.views)
+                    .slice(0, 5);
+
+                return {
+                    total_views: data.total_views,
+                    unique_businesses_viewed: Object.keys(viewsByBusiness).length,
+                    top_businesses: sortedBusinesses,
+                    views_log: data.views.sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 20),
+                };
+            },
+        };
+
+        // --- 3. UTILITY FUNCTIONS ---
+        const getPartnerId = () => new URLSearchParams(window.location.search).get('aff');
+        
+        const hexToRgb = (hex) => {
+            let result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? `${parseInt(result[1], 16)} ${parseInt(result[2], 16)} ${parseInt(result[3], 16)}` : null;
+        };
+
+        const copyToClipboard = (text, message = 'Copied to clipboard!') => {
+            navigator.clipboard.writeText(text).then(() => {
+                addToast(message, 'success');
+            }).catch(err => {
+                addToast('Failed to copy!', 'error');
+                console.error('Failed to copy text: ', err);
+            });
+        };
+
+        const formatDate = (isoString) => {
+            return new Date(isoString).toLocaleString(undefined, {
+                year: 'numeric', month: 'short', day: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+        };
+        
+        const Svg = {
+            search: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`,
+            category: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>`,
+            type: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.44.17-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.04.24.24.41.48.41h3.84c.24 0-.44.17-.48.41l.36 2.54c.59-.24 1.13-.57 1.62-.94l2.39.96c.22.08.47 0 .59.22l1.92-3.32c.12-.21.08-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>`,
+            location: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`,
+            info: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`,
+            embed: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`,
+            copy: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`,
+            preview: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`,
+            close: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`,
+            share: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>`,
+            swipe: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9.5L21 2.5"></path><path d="M21 2.5L14.5 9.5"></path><path d="M14 2.5H21.5V10"></path><path d="M10 14.5L3 21.5"></path><path d="M3 21.5L9.5 14.5"></path><path d="M10 21.5H2.5V14"></path></svg>`,
+            twitter: `<svg role="img" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" fill="currentColor"/></svg>`,
+            facebook: `<svg role="img" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Facebook</title><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="currentColor"/></svg>`,
+            linkedin: `<svg role="img" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>LinkedIn</title><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 0 1 2.063-2.065 2.064 2.064 0 0 1 2.063 2.065c0 1.14-.925 2.065-2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" fill="currentColor"/></svg>`,
+            whatsapp: `<svg role="img" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01s-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.815 9.815 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.825 9.825 0 0 1-1.54-5.26c.003-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.436 9.884-9.888-9.884M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0" fill="currentColor"/></svg>`,
+            views: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>`,
+            unique: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+            check: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
+            error: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`,
+        };
+
+        // --- 4. RENDER FUNCTIONS (COMPONENTS) ---
+        const renderFilterBar = () => {
+            const categories = ['all', ...new Set(state.businesses.flatMap(b => b.category))];
+            const types = ['all', ...new Set(state.businesses.flatMap(b => b.type))];
+            const locations = ['all', ...state.settings.config.filterLocations];
+            return `
+            <div class="filter-bar">
+                <div class="filter-controls" id="filter-form">
+                    <div class="filter-group filter-group-grow">
+                        <i class="filter-icon">${Svg.search}</i>
+                        <input type="text" id="search-input" placeholder="Search businesses..." class="filter-input" value="${state.filters.search}">
+                    </div>
+                    <div class="filter-group">
+                        <i class="filter-icon">${Svg.category}</i>
+                        <select id="category-select" class="filter-select">
+                            ${categories.map(c => `<option value="${c}" ${state.filters.category === c ? 'selected' : ''}>${c === 'all' ? 'All Categories' : c}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <i class="filter-icon">${Svg.type}</i>
+                        <select id="type-select" class="filter-select">
+                            ${types.map(t => `<option value="${t}" ${state.filters.type === t ? 'selected' : ''}>${t === 'all' ? 'All Types' : t}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <i class="filter-icon">${Svg.location}</i>
+                        <select id="location-select" class="filter-select">
+                            ${locations.map(l => `<option value="${l}" ${state.filters.location === l ? 'selected' : ''}>${l === 'all' ? 'All Locations' : l}</option>`).join('')}
+                        </select>
+                    </div>
+                </div>
+            </div>`;
+        };
+        
+        const renderBusinessCard = (business) => {
+            const infoTooltipHtml = `
+            <div class="tooltip tooltip-info">
+                <div class="tooltip-info-header">
+                     <strong class="tooltip-info-title">${business.name}</strong>
+                     <p class="tooltip-info-subtitle">${business.short_desc}</p>
+                </div>
+                <div class="tooltip-info-body">
+                    <div class="tooltip-info-item"><span class="tooltip-info-label">Business Type</span><span class="tooltip-info-value">${business.type.join(', ')}</span></div>
+                    <div class="tooltip-info-item"><span class="tooltip-info-label">Website Type</span><span class="tooltip-info-value">${business.website_type}</span></div>
+                    <div class="tooltip-info-item"><span class="tooltip-info-label">Responsive Design</span><span class="tooltip-info-value">${business.responsive_design}</span></div>
+                    <div class="tooltip-info-item"><span class="tooltip-info-label">Niche/Category</span><span class="tooltip-info-value">${business.category.join(', ')}</span></div>
+                    <div class="tooltip-info-item"><span class="tooltip-info-label">Pre-configured for</span><span class="tooltip-info-value">${business.preconfigured_for}</span></div>
+                    <div class="tooltip-info-item"><span class="tooltip-info-label">Site Setup</span><span class="tooltip-info-value">${business.site_setup}</span></div>
+                    <div class="tooltip-info-item"><span class="tooltip-info-label">Profit Margin</span><span class="tooltip-info-value">${business.profit_margin}%</span></div>
+                    <div class="tooltip-info-item"><span class="tooltip-info-label">Conversion Rate</span><span class="tooltip-info-value">${business.conversion_rate}%</span></div>
+                    <div class="tooltip-info-item"><span class="tooltip-info-label">Price Range</span><span class="tooltip-info-value">${business.price_range}</span></div>
+                </div>
+            </div>`;
+            
+            const renderActionTooltip = (tooltipKey) => {
+                const tooltipData = state.settings.lang.businessCard[tooltipKey];
+                if (!tooltipData || !tooltipData.title || !tooltipData.description) return '';
+                return `
+                <div class="tooltip tooltip-descriptive">
+                    <span class="tooltip-title">${tooltipData.title}</span>
+                    <p class="tooltip-description">${tooltipData.description}</p>
+                </div>`;
+            };
+
+            return `
+            <div class="business-card" data-business-id="${business.id}">
+                <div class="card-image-container">
+                    <img src="${business.thumbnail}" alt="${business.name}" class="card-image">
+                    <div class="card-header-on-image">
+                         <h3 class="card-title">${business.name}</h3>
+                         <p class="card-subtitle">${business.short_desc}</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-stats">
+                        <div class="stat-item profit">
+                            <div>${business.profit_margin}%</div>
+                            <div>Profit</div>
+                        </div>
+                        <div class="stat-item conversion">
+                            <div>${business.conversion_rate}%</div>
+                            <div>Conversion</div>
+                        </div>
+                        <div class="stat-item price">
+                             <div>${business.price_range}</div>
+                             <div>Price Range</div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <div class="tooltip-container">
+                            <button class="card-button-circular" data-action="info">${Svg.info}</button>
+                             ${infoTooltipHtml}
+                        </div>
+                        <div class="tooltip-container">
+                            <button class="card-button-circular" data-action="publish">${Svg.embed}</button>
+                            ${renderActionTooltip('publishTooltip')}
+                        </div>
+                        <div class="tooltip-container">
+                             <button class="card-button-circular" data-action="copy">${Svg.copy}</button>
+                            ${renderActionTooltip('copyLinkTooltip')}
+                        </div>
+                        <div class="tooltip-container">
+                            <button class="card-button-circular active" data-action="preview">${Svg.preview}</button>
+                            ${renderActionTooltip('previewTooltip')}
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        };
+        
+        const renderBusinessGrid = () => {
+            const gridEl = document.getElementById('business-grid');
+            if (!gridEl) return;
+
+            if (state.filteredBusinesses.length === 0) {
+                gridEl.innerHTML = `<div class="text-center text-muted py-8" style="grid-column: 1 / -1;">No businesses found. Try adjusting your filters.</div>`;
+            } else {
+                gridEl.innerHTML = state.filteredBusinesses.map(renderBusinessCard).join('');
+            }
+        };
+
+        const renderPublishModal = (business) => {
+            const partnerId = getPartnerId();
+            const embedUrl = `${window.location.origin}${window.location.pathname}#/business/${business.id}/index.html${partnerId ? `?aff=${partnerId}` : ''}`;
+            const embedCode = `<iframe src="${embedUrl}" width="100%" height="600" style="border:none;"></iframe>`;
+            const downloadHtml = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${business.name}</title>
+</head>
+<body style="margin:0; padding:0;">
+    ${embedCode}
+</body>
+</html>`;
+
+            const modalHtml = `
+                <div class="modal-overlay" data-action="close-modal"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title">Publish: ${business.name}</h2>
+                        <button class="modal-close-btn" data-action="close-modal">${Svg.close}</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="modal-tabs">
+                            <button class="modal-tab-btn active" data-tab="share">${Svg.share} Share</button>
+                            <button class="modal-tab-btn" data-tab="embed">${Svg.embed} Embed</button>
+                            <button class="modal-tab-btn" data-tab="swipe">${Svg.swipe} Swipe Copy</button>
+                        </div>
+                        <div id="tab-share" class="modal-tab-content active">
+                            <div class="form-group">
+                                <label class="form-label">Share Link</label>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <input type="text" readonly value="${embedUrl}" class="filter-input" style="padding-left: 0.75rem;">
+                                    <button class="btn btn-primary" data-action="copy-link" data-url="${embedUrl}">Copy</button>
+                                </div>
+                            </div>
+                            <div class="share-buttons">
+                                <a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(embedUrl)}&text=${encodeURIComponent(business.name)}" target="_blank" class="share-btn">${Svg.twitter} X (Twitter)</a>
+                                <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(embedUrl)}" target="_blank" class="share-btn">${Svg.facebook} Facebook</a>
+                                <a href="https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(embedUrl)}&title=${encodeURIComponent(business.name)}&summary=${encodeURIComponent(business.short_desc)}" target="_blank" class="share-btn">${Svg.linkedin} LinkedIn</a>
+                                <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(business.name + ' - ' + embedUrl)}" target="_blank" class="share-btn">${Svg.whatsapp} WhatsApp</a>
+                            </div>
+                        </div>
+                        <div id="tab-embed" class="modal-tab-content">
+                             <div class="form-group">
+                                <label class="form-label">Embed Code</label>
+                                <code class="code-block" id="embed-code-block">${embedCode.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code>
+                                <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                                    <button class="btn" style="flex-grow:1; background-color: rgb(var(--color-background-muted));" data-action="copy-embed">Copy Code</button>
+                                    <button class="btn btn-primary" style="flex-grow:1" data-action="download-html">Download HTML</button>
+                                </div>
+                             </div>
+                        </div>
+                        <div id="tab-swipe" class="modal-tab-content">
+                            ${business.swipe_copy.map((swipe, index) => `
+                                <div class="swipe-item">
+                                    <strong>${swipe.title}</strong>
+                                    <p>${swipe.content}</p>
+                                    <button class="btn" style="background-color: rgb(var(--color-background-muted));" data-action="copy-swipe" data-swipe-text="${swipe.content.replace(/"/g, '&quot;')}">Copy Text</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            const modalContainer = document.createElement('div');
+            modalContainer.innerHTML = modalHtml;
+            modalContainer.id = 'publish-modal';
+
+            // Attach event listeners
+            modalContainer.querySelector('[data-action="close-modal"]').onclick = closeModal;
+            modalContainer.querySelector('.modal-overlay').onclick = closeModal;
+            modalContainer.querySelector('[data-action="copy-link"]').onclick = (e) => copyToClipboard(e.currentTarget.dataset.url, 'Share link copied!');
+            modalContainer.querySelector('[data-action="copy-embed"]').onclick = () => copyToClipboard(embedCode, 'Embed code copied!');
+            modalContainer.querySelector('[data-action="download-html"]').onclick = () => {
+                const blob = new Blob([downloadHtml], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${business.name.toLowerCase().replace(/\s/g, '-')}.html`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            };
+
+            modalContainer.querySelectorAll('[data-action="copy-swipe"]').forEach(btn => {
+                btn.onclick = (e) => copyToClipboard(e.currentTarget.dataset.swipeText, 'Swipe copy text copied!');
+            });
+            
+            modalContainer.querySelectorAll('.modal-tab-btn').forEach(btn => {
+                btn.onclick = (e) => {
+                    const tabId = e.currentTarget.dataset.tab;
+                    modalContainer.querySelectorAll('.modal-tab-btn').forEach(b => b.classList.remove('active'));
+                    e.currentTarget.classList.add('active');
+                    modalContainer.querySelectorAll('.modal-tab-content').forEach(c => c.classList.remove('active'));
+                    modalContainer.querySelector(`#tab-${tabId}`).classList.add('active');
+                };
+            });
+            
+            document.body.appendChild(modalContainer);
+        };
+
+        const addToast = (message, type = 'success') => {
+            const toastId = `toast-${Date.now()}`;
+            const toast = document.createElement('div');
+            toast.id = toastId;
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<span>${type === 'success' ? Svg.check : Svg.error}</span> ${message}`;
+            
+            document.getElementById('toast-container').appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('slide-out');
+                setTimeout(() => {
+                    toast.remove();
+                }, 500);
+            }, 3000);
+        };
+        
+        // --- 5. RENDER FUNCTIONS (PAGES) ---
+        const renderAccessRequiredPage = () => {
+            document.getElementById('app').innerHTML = `
+                <div class="flex items-center justify-center" style="min-height: 100vh;">
+                    <div class="text-center max-w-md">
+                        <h1 class="text-2xl font-bold">Access Required</h1>
+                        <p class="mt-4 text-muted">
+                            This marketplace is available to partners only. Please use the unique affiliate link provided to you. If you believe this is an error, please contact support.
+                        </p>
+                    </div>
+                </div>
+            `;
+        };
+
+        const renderBrowsePage = () => {
+            document.getElementById('app').innerHTML = `
+                <main class="main-content">
+                    ${renderFilterBar()}
+                    <div class="container">
+                        <div id="business-grid" class="business-grid"></div>
+                    </div>
+                </main>
+            `;
+            filterAndRenderBusinesses();
+            addBrowsePageEventListeners();
+        };
+        
+        const renderDashboardPage = () => {
+            const partnerId = getPartnerId();
+            const stats = trackingService.getStats(partnerId);
+            const totalViews = stats.total_views;
+            const uniqueViews = stats.unique_businesses_viewed;
+            const avgViews = uniqueViews > 0 ? (totalViews / uniqueViews).toFixed(1) : 0;
+            
+            const maxViews = stats.top_businesses.length > 0 ? stats.top_businesses[0].views : 1;
+
+            document.getElementById('app').innerHTML = `
+                <main class="main-content">
+                    <div class="container">
+                        <div class="dashboard-grid">
+                            <div class="stat-card">
+                                <div class="stat-card-header">
+                                    <h3 class="stat-card-title">Total Views</h3>
+                                    ${Svg.views}
+                                </div>
+                                <p class="stat-card-value">${totalViews}</p>
+                            </div>
+                             <div class="stat-card">
+                                <div class="stat-card-header">
+                                    <h3 class="stat-card-title">Unique Businesses Viewed</h3>
+                                    ${Svg.unique}
+                                </div>
+                                <p class="stat-card-value">${uniqueViews}</p>
+                            </div>
+                             <div class="stat-card">
+                                <div class="stat-card-header">
+                                    <h3 class="stat-card-title">Avg. Views / Business</h3>
+                                </div>
+                                <p class="stat-card-value">${avgViews}</p>
+                            </div>
+                            <div class="dashboard-section dashboard-section-top">
+                                <h2 class="dashboard-section-title">Top Performing Businesses</h2>
+                                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                ${stats.top_businesses.map(b => {
+                                    const business = state.businesses.find(biz => biz.id === b.id);
+                                    const progress = (b.views / maxViews) * 100;
+                                    return `
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                            <span class="font-medium text-sm">${business?.name || 'Unknown Business'}</span>
+                                            <span class="text-sm text-muted">${b.views} views</span>
+                                        </div>
+                                        <div class="progress-bar-container"><div class="progress-bar" style="width: ${progress}%;"></div></div>
+                                    </div>
+                                    `;
+                                }).join('') || '<p class="text-muted">No views recorded yet.</p>'}
+                                </div>
+                            </div>
+                             <div class="dashboard-section dashboard-section-log">
+                                <h2 class="dashboard-section-title">Detailed View Log</h2>
+                                <div style="max-height: 400px; overflow-y: auto;">
+                                <table class="log-table">
+                                    <thead><tr><th>Business Name</th><th>Timestamp</th></tr></thead>
+                                    <tbody>
+                                    ${stats.views_log.map(v => {
+                                        const business = state.businesses.find(biz => biz.id === v.business_id);
+                                        return `
+                                        <tr>
+                                            <td>${business?.name || v.business_id}</td>
+                                            <td>${formatDate(v.timestamp)}</td>
+                                        </tr>
+                                        `;
+                                    }).join('') || '<tr><td colspan="2" class="text-muted text-center">No views recorded yet.</td></tr>'}
+                                    </tbody>
+                                </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            `;
+        };
+
+        const renderEmbedPage = (businessId) => {
+            const business = state.businesses.find(b => b.id === businessId);
+            if (!business) {
+                document.body.innerHTML = 'Business not found.';
+                return;
+            }
+            trackingService.trackView(businessId, getPartnerId());
+            const cta_text = business.swipe_copy.find(c => c.title === "Call to Action Button")?.content || 'Learn More';
+
+            document.body.innerHTML = `
+                <div style="font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased;">
+                    <div style="position: relative; width: 100%; height: 100vh; overflow: hidden;">
+                        <img src="${business.thumbnail}" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; filter: blur(4px) brightness(0.7);">
+                        <div style="position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; color: white; text-align: center; padding: 2rem; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                            <h1 style="font-size: 2.5rem; font-weight: 700; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">${business.name}</h1>
+                            <p style="font-size: 1.25rem; margin-top: 1rem; max-width: 600px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">${business.short_desc}</p>
+                            <a href="#" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 2rem; padding: 0.75rem 2rem; background-color: rgb(var(--color-brand-primary)); color: rgb(var(--color-brand-primary-text)); border-radius: 0.5rem; text-decoration: none; font-weight: 600; font-size: 1rem; transition: transform 0.2s;">
+                                ${cta_text}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        };
+        
+        // --- 6. CORE LOGIC & EVENT HANDLERS ---
+        const applyTheme = (colors) => {
+            const styleSheet = document.getElementById('theme-styles');
+            const colorMap = {
+                'brand-primary': colors['brand-primary'],
+                'brand-primary-text': '#ffffff',
+                'brand-secondary': colors['brand-secondary'],
+                'background': colors['background'],
+                'surface': colors['surface'],
+                'border': colors['border'],
+                'text-primary': colors['text-primary'],
+                'text-secondary': colors['text-secondary'],
+                'text-muted': colors['text-secondary'],
+                'background-muted': colors['background-muted'] || '#f1f5f9'
+            };
+
+            let cssVars = ':root {';
+            for (const [key, value] of Object.entries(colorMap)) {
+                const rgb = hexToRgb(value);
+                if (rgb) {
+                    cssVars += `--color-${key}: ${rgb};`;
+                }
+            }
+            cssVars += '}';
+            styleSheet.innerHTML = cssVars;
+        };
+
+        const filterAndRenderBusinesses = () => {
+            const { search, category, type, location } = state.filters;
+            state.filteredBusinesses = state.businesses.filter(b => {
+                const searchMatch = b.name.toLowerCase().includes(search.toLowerCase()) || b.short_desc.toLowerCase().includes(search.toLowerCase());
+                const categoryMatch = category === 'all' || b.category.includes(category);
+                const typeMatch = type === 'all' || b.type.includes(type);
+                const locationMatch = location === 'all' || b.location.includes(location);
+                return searchMatch && categoryMatch && typeMatch && locationMatch;
+            });
+            renderBusinessGrid();
+        };
+        
+        const handleFilterChange = (e) => {
+            const { id, value } = e.target;
+            if (id === 'search-input') state.filters.search = value;
+            if (id === 'category-select') state.filters.category = value;
+            if (id === 'type-select') state.filters.type = value;
+            if (id === 'location-select') state.filters.location = value;
+            filterAndRenderBusinesses();
+        };
+
+        const handleCardClick = (e) => {
+            const actionTarget = e.target.closest('[data-action]');
+            if (!actionTarget) return;
+
+            const card = e.target.closest('.business-card');
+            const businessId = card.dataset.businessId;
+            const business = state.businesses.find(b => b.id === businessId);
+            if (!business) return;
+
+            const action = actionTarget.dataset.action;
+            const partnerId = getPartnerId();
+
+            switch (action) {
+                case 'publish':
+                    openModal(business);
+                    break;
+                case 'copy':
+                    const url = `${window.location.origin}${window.location.pathname}#/business/${business.id}/index.html${partnerId ? `?aff=${partnerId}` : ''}`;
+                    copyToClipboard(url, 'Share link copied!');
+                    break;
+                case 'preview':
+                    const previewUrl = `${window.location.origin}${window.location.pathname}#/business/${business.id}/index.html${partnerId ? `?aff=${partnerId}` : ''}`;
+                    window.open(previewUrl, '_blank');
+                    break;
+            }
+        };
+
+        const addBrowsePageEventListeners = () => {
+            const filterForm = document.getElementById('filter-form');
+            if (filterForm) {
+                filterForm.addEventListener('input', handleFilterChange);
+                filterForm.addEventListener('change', handleFilterChange);
+            }
+            const grid = document.getElementById('business-grid');
+            if(grid) {
+                grid.addEventListener('click', handleCardClick);
+            }
+        };
+
+        const openModal = (business) => {
+            closeModal(); // Close any existing modal
+            renderPublishModal(business);
+        };
+        const closeModal = () => {
+            const modal = document.getElementById('publish-modal');
+            if (modal) {
+                modal.remove();
+            }
+        };
+        
+        // --- 7. ROUTER ---
+        const router = () => {
+            const hash = window.location.hash;
+            const businessEmbedMatch = hash.match(/^#\/business\/([^/]+)\/index.html/);
+            
+            // This is required to load the theme for the embed page
+            applyTheme(state.settings.theme.colors);
+
+            if (businessEmbedMatch) {
+                renderEmbedPage(businessEmbedMatch[1]);
+                return;
+            }
+            
+            if (hash === '#/dashboard') {
+                renderDashboardPage();
+            } else { 
+                if (hash !== '#/') window.location.hash = '#/';
+                renderBrowsePage();
+            }
+        };
+
+        // --- 8. APP INITIALIZATION ---
+        const initApp = async () => {
+            try {
+                const [settingsResponse, businessesResponse] = await Promise.all([
+                    fetch('settings.json'),
+                    fetch('businesses.json')
+                ]);
+
+                if (!settingsResponse.ok || !businessesResponse.ok) {
+                    throw new Error('Failed to fetch initial application data.');
+                }
+
+                const settingsData = await settingsResponse.json();
+                const businessesData = await businessesResponse.json();
+                
+                // Manually merge theme for now as settings.json theme is different
+                const baseTheme = {
+                    "marketplace_name": "Pancho Instant Business Marketplace",
+                    "logo_url": `data:image/svg+xml;base64,${btoa('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#007bff"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-family="Inter, sans-serif" font-size="60" font-weight="bold" fill="white">P</text></svg>')}`,
+                    "colors": {
+                      "brand-primary": settingsData.theme.colors['brand-primary'] || "#007bff",
+                      "brand-secondary": settingsData.theme.colors['brand-secondary'] || "#28a745",
+                      "text-primary": settingsData.theme.colors['text-primary'] || "#212529",
+                      "text-secondary": settingsData.theme.colors['text-secondary'] || "#6c757d",
+                      "background": settingsData.theme.colors['light-bg'] || "#f8f9fa",
+                      "surface": settingsData.theme.colors['light-card'] || "#ffffff",
+                      "border": settingsData.theme.colors['light-border'] || "#dee2e6",
+                      "background-muted": "#f1f5f9"
+                    }
+                };
+                
+                state.settings = { ...settingsData, theme: baseTheme };
+                state.businesses = businessesData;
+                
+                router();
+            } catch (error) {
+                console.error("Initialization failed:", error);
+                document.getElementById('app').innerHTML = '<div class="text-center py-8">Failed to load application. Please try again later.</div>';
+            }
+        };
+
+        // --- 9. EVENT LISTENERS ---
+        window.addEventListener('DOMContentLoaded', initApp);
+        window.addEventListener('hashchange', router);
+
+    </script>
+</body>
+</html>
