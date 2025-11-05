@@ -72,7 +72,7 @@
 
         /* Base Styles */
         html {
-            font-size: 13.8px;
+            font-size: 13px;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             scroll-behavior: smooth;
@@ -90,6 +90,20 @@
         a {
             color: inherit;
             text-decoration: none;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgb(var(--color-slate-100));
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgb(var(--color-slate-300));
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgb(var(--color-slate-400));
         }
 
         /* Layout & Containers */
@@ -219,14 +233,15 @@
             background-color: rgb(var(--color-surface));
             border: 1px solid rgb(var(--color-border));
             border-radius: 0.75rem;
-            overflow: hidden;
             transition: transform 0.2s, box-shadow 0.2s;
             display: flex;
             flex-direction: column;
+            position: relative;
         }
         .business-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            z-index: 20;
         }
         .card-image-container {
             position: relative;
@@ -236,6 +251,9 @@
             justify-content: flex-end;
             padding: 1rem;
             color: rgb(var(--color-white));
+            overflow: hidden;
+            border-top-left-radius: 0.75rem;
+            border-top-right-radius: 0.75rem;
         }
         .card-image-container::after {
             content: '';
@@ -316,6 +334,7 @@
         .card-button-circular:hover, .card-button-circular.active {
             background-color: rgb(var(--color-brand-primary));
             color: rgb(var(--color-brand-primary-text));
+            transform: scale(1.1);
         }
         
         /* Tooltip */
@@ -336,7 +355,7 @@
             opacity: 0;
             visibility: hidden;
             transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
-            z-index: 10;
+            z-index: 30;
         }
         .tooltip-container:hover .tooltip {
             opacity: 1;
@@ -370,28 +389,31 @@
             white-space: normal;
             width: 280px;
             text-align: left;
-            line-height: 1.4;
             padding: 0.75rem;
         }
         .tooltip-descriptive .tooltip-title {
-            font-weight: 600;
+            font-weight: 700;
             color: rgb(var(--color-white));
             display: block;
-            margin-bottom: 0.25rem;
-            font-size: 0.875rem;
+            font-size: 0.9rem;
+            line-height: 1.3;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid rgb(var(--color-slate-700));
         }
         .tooltip-descriptive .tooltip-description {
-            font-size: 0.8rem;
+            font-size: 0.825rem;
             color: rgb(var(--color-slate-300));
+            line-height: 1.5;
         }
 
         /* Modal */
-        #modal-container {
+        #publish-modal {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
             z-index: 50;
         }
-        #modal-container.hidden {
+        #publish-modal.hidden {
             display: none;
         }
         .modal-overlay {
@@ -416,19 +438,25 @@
         .modal-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 1rem 1.5rem;
+            align-items: flex-start;
+            padding: 1.5rem;
             border-bottom: 1px solid rgb(var(--color-border));
         }
         .modal-title {
-            font-size: 1.125rem;
+            font-size: 1.25rem;
             font-weight: 600;
+        }
+        .modal-subtitle {
+            font-size: 0.875rem;
+            color: rgb(var(--color-text-secondary));
+            margin-top: 0.25rem;
         }
         .modal-close-btn {
             background: none;
             border: none;
             cursor: pointer;
             color: rgb(var(--color-text-muted));
+            padding: 0.25rem;
         }
         .modal-close-btn:hover {
             color: rgb(var(--color-text-primary));
@@ -437,24 +465,35 @@
             padding: 1.5rem;
         }
         .modal-tabs {
-            display: flex;
-            border-bottom: 1px solid rgb(var(--color-border));
+            background-color: rgb(var(--color-background-muted));
+            border-radius: 0.5rem;
+            padding: 0.25rem;
+            display: inline-flex;
             margin-bottom: 1.5rem;
+            border-bottom: none;
         }
         .modal-tab-btn {
-            padding: 0.75rem 1rem;
+            padding: 0.5rem 1rem;
             background: none;
             border: none;
-            border-bottom: 2px solid transparent;
+            border-bottom: none;
             cursor: pointer;
             font-size: 0.875rem;
             font-weight: 500;
             color: rgb(var(--color-text-secondary));
-            margin-bottom: -1px;
+            margin-bottom: 0;
+            transition: all 0.2s;
+            border-radius: 0.375rem;
         }
         .modal-tab-btn.active {
-            border-color: rgb(var(--color-brand-primary));
-            color: rgb(var(--color-brand-primary));
+            background-color: rgb(var(--color-surface));
+            color: rgb(var(--color-text-primary));
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-color: transparent;
+        }
+        .modal-tab-btn:not(.active):hover {
+            background-color: transparent;
+            color: rgb(var(--color-text-primary));
         }
         .modal-tab-content {
             display: none;
@@ -475,7 +514,7 @@
             border: 1px solid rgb(var(--color-border));
             border-radius: 0.5rem;
             font-weight: 500;
-            transition: background-color 0.2s;
+            transition: all 0.2s;
         }
         .share-btn:hover {
             background-color: rgb(var(--color-background-muted));
@@ -483,6 +522,11 @@
         .share-btn svg {
             margin-right: 0.5rem;
         }
+        .share-btn:has(svg[title="X"]):hover { background-color: rgb(var(--color-slate-800)); color: white; border-color: rgb(var(--color-slate-800)); }
+        .share-btn:has(svg[title="Facebook"]):hover { background-color: #1877F2; color: white; border-color: #1877F2; }
+        .share-btn:has(svg[title="LinkedIn"]):hover { background-color: #0A66C2; color: white; border-color: #0A66C2; }
+        .share-btn:has(svg[title="WhatsApp"]):hover { background-color: #25D366; color: white; border-color: #25D366; }
+
         .form-group {
             margin-bottom: 1rem;
         }
@@ -502,20 +546,49 @@
             word-break: break-all;
             border: 1px solid rgb(var(--color-border));
         }
-        .swipe-item {
-            border: 1px solid rgb(var(--color-border));
-            border-radius: 0.5rem;
-            padding: 1rem;
-            margin-bottom: 1rem;
+        .swipe-copy-list {
+            display: flex;
+            flex-direction: column;
         }
-        .swipe-item p {
-            margin-bottom: 1rem;
-            color: rgb(var(--color-text-secondary));
+        .swipe-copy-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgb(var(--color-border));
         }
-        .swipe-item strong {
-            display: block;
-            margin-bottom: 0.5rem;
+        .swipe-copy-item:first-child {
+            padding-top: 0;
+        }
+        .swipe-copy-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .swipe-copy-title {
+            font-weight: 500;
             color: rgb(var(--color-text-primary));
+            margin-bottom: 0.25rem;
+        }
+        .swipe-copy-content {
+            color: rgb(var(--color-text-secondary));
+            font-size: 0.875rem;
+            line-height: 1.5;
+            padding-right: 1rem;
+        }
+        .btn-copy-text {
+            background-color: rgb(var(--color-surface));
+            color: rgb(var(--color-brand-primary));
+            border: 1px solid rgb(var(--color-border));
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            transition: background-color 0.2s;
+        }
+        .btn-copy-text:hover {
+            background-color: rgb(var(--color-background-muted));
         }
 
         /* Toast Notifications */
@@ -570,6 +643,16 @@
         }
         .stat-card-title { font-size: 0.875rem; font-weight: 500; color: rgb(var(--color-text-secondary)); }
         .stat-card-value { font-size: 1.875rem; font-weight: 700; color: rgb(var(--color-text-primary)); }
+        .stat-card-icon-wrapper {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(var(--color-brand-primary), 0.1);
+            color: rgb(var(--color-brand-primary));
+        }
         .dashboard-section {
             background-color: rgb(var(--color-surface));
             border: 1px solid rgb(var(--color-border));
@@ -582,11 +665,20 @@
         }
         .dashboard-section-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
         .progress-bar-container { width: 100%; background-color: rgb(var(--color-background-muted)); border-radius: 9999px; height: 0.5rem; }
-        .progress-bar { background-color: rgb(var(--color-brand-primary)); height: 100%; border-radius: 9999px; }
+        .progress-bar { 
+            background-color: rgb(var(--color-brand-primary)); 
+            height: 100%; 
+            border-radius: 9999px; 
+            background-image: linear-gradient(45deg, rgba(255,255,255,.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.15) 50%, rgba(255,255,255,.15) 75%, transparent 75%, transparent);
+            background-size: 1rem 1rem;
+        }
         .log-table { width: 100%; border-collapse: collapse; }
         .log-table th, .log-table td { text-align: left; padding: 0.75rem; border-bottom: 1px solid rgb(var(--color-border)); }
-        .log-table th { color: rgb(var(--color-text-secondary)); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; }
+        .log-table th { color: rgb(var(--color-text-secondary)); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; background-color: rgb(var(--color-slate-50)); }
         .log-table td { font-size: 0.875rem; }
+        .log-table tbody tr:nth-child(even) {
+            background-color: rgb(var(--color-background-muted));
+        }
 
         /* Generic utilities */
         .text-center { text-align: center; }
@@ -621,6 +713,10 @@
         }
         .btn-primary:hover {
             opacity: 0.9;
+        }
+        .btn:focus, .card-button-circular:focus, .modal-close-btn:focus, .modal-tab-btn:focus, .share-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(var(--color-brand-primary), 0.2);
         }
     </style>
     <style id="theme-styles"></style>
@@ -709,7 +805,7 @@
         const Svg = {
             search: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`,
             category: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>`,
-            type: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.44.17-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.04.24.24.41.48.41h3.84c.24 0-.44.17-.48.41l.36 2.54c.59-.24 1.13-.57 1.62-.94l2.39.96c.22.08.47 0 .59.22l1.92-3.32c.12-.21.08-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>`,
+            type: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.44.17-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.04.24.24.41.48.41h3.84c-.24 0-.44.17-.48.41l.36 2.54c.59-.24 1.13-.57 1.62-.94l2.39.96c.22.08.47 0 .59.22l1.92-3.32c.12-.21.08-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>`,
             location: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`,
             info: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`,
             embed: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`,
@@ -724,6 +820,7 @@
             whatsapp: `<svg role="img" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01s-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.815 9.815 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.825 9.825 0 0 1-1.54-5.26c.003-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.436 9.884-9.888-9.884M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0" fill="currentColor"/></svg>`,
             views: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>`,
             unique: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+            avg: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg>`,
             check: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
             error: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`,
         };
@@ -870,14 +967,17 @@
                 <div class="modal-overlay" data-action="close-modal"></div>
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h2 class="modal-title">Publish: ${business.name}</h2>
+                        <div>
+                            <h2 class="modal-title">${state.settings.lang.publishModal.title}</h2>
+                            <p class="modal-subtitle">${state.settings.lang.publishModal.subtitle} ${business.name}</p>
+                        </div>
                         <button class="modal-close-btn" data-action="close-modal">${Svg.close}</button>
                     </div>
                     <div class="modal-body">
                         <div class="modal-tabs">
-                            <button class="modal-tab-btn active" data-tab="share">${Svg.share} Share</button>
-                            <button class="modal-tab-btn" data-tab="embed">${Svg.embed} Embed</button>
-                            <button class="modal-tab-btn" data-tab="swipe">${Svg.swipe} Swipe Copy</button>
+                            <button class="modal-tab-btn active" data-tab="share">${state.settings.lang.publishModal.tabShare}</button>
+                            <button class="modal-tab-btn" data-tab="embed">${state.settings.lang.publishModal.tabEmbed}</button>
+                            <button class="modal-tab-btn" data-tab="swipe">${state.settings.lang.publishModal.tabSwipe}</button>
                         </div>
                         <div id="tab-share" class="modal-tab-content active">
                             <div class="form-group">
@@ -905,13 +1005,17 @@
                              </div>
                         </div>
                         <div id="tab-swipe" class="modal-tab-content">
-                            ${business.swipe_copy.map((swipe, index) => `
-                                <div class="swipe-item">
-                                    <strong>${swipe.title}</strong>
-                                    <p>${swipe.content}</p>
-                                    <button class="btn" style="background-color: rgb(var(--color-background-muted));" data-action="copy-swipe" data-swipe-text="${swipe.content.replace(/"/g, '&quot;')}">Copy Text</button>
-                                </div>
-                            `).join('')}
+                             <div class="swipe-copy-list">
+                                ${business.swipe_copy.map(swipe => `
+                                    <div class="swipe-copy-item">
+                                        <div>
+                                            <strong class="swipe-copy-title">${swipe.title}</strong>
+                                            <p class="swipe-copy-content">${swipe.content}</p>
+                                        </div>
+                                        <button class="btn-copy-text" data-action="copy-swipe" data-swipe-text="${swipe.content.replace(/"/g, '&quot;')}">${state.settings.lang.common.copyText}</button>
+                                    </div>
+                                `).join('')}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1014,20 +1118,21 @@
                             <div class="stat-card">
                                 <div class="stat-card-header">
                                     <h3 class="stat-card-title">Total Views</h3>
-                                    ${Svg.views}
+                                    <div class="stat-card-icon-wrapper">${Svg.views}</div>
                                 </div>
                                 <p class="stat-card-value">${totalViews}</p>
                             </div>
                              <div class="stat-card">
                                 <div class="stat-card-header">
                                     <h3 class="stat-card-title">Unique Businesses Viewed</h3>
-                                    ${Svg.unique}
+                                    <div class="stat-card-icon-wrapper">${Svg.unique}</div>
                                 </div>
                                 <p class="stat-card-value">${uniqueViews}</p>
                             </div>
                              <div class="stat-card">
                                 <div class="stat-card-header">
                                     <h3 class="stat-card-title">Avg. Views / Business</h3>
+                                    <div class="stat-card-icon-wrapper">${Svg.avg}</div>
                                 </div>
                                 <p class="stat-card-value">${avgViews}</p>
                             </div>
@@ -1222,7 +1327,7 @@
         const initApp = async () => {
             try {
                 const [settingsResponse, businessesResponse] = await Promise.all([
-                    fetch('settings.json'),
+                    fetch('business-settings.json'),
                     fetch('businesses.json')
                 ]);
 
@@ -1242,7 +1347,7 @@
                       "brand-secondary": settingsData.theme.colors['brand-secondary'] || "#28a745",
                       "text-primary": settingsData.theme.colors['text-primary'] || "#212529",
                       "text-secondary": settingsData.theme.colors['text-secondary'] || "#6c757d",
-                      "background": settingsData.theme.colors['light-bg'] || "#f8f9fa",
+                      "background": settingsData.theme.colors['light-bg'] || "#f7f7f7",
                       "surface": settingsData.theme.colors['light-card'] || "#ffffff",
                       "border": settingsData.theme.colors['light-border'] || "#dee2e6",
                       "background-muted": "#f1f5f9"

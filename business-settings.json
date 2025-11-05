@@ -9,7 +9,7 @@
       "brand-primary": "#007bff",
       "brand-secondary": "#28a745",
       "brand-dark-gray": "#495057",
-      "light-bg": "#f8f9fa",
+      "light-bg": "#f7f7f7",
       "light-card": "#ffffff",
       "light-border": "#dee2e6",
       "text-primary": "#212529",
@@ -77,7 +77,7 @@
         "priceRange": "Price Range"
       },
       "publishTooltip": {
-        "title": "Publish & Embed",
+        "title": "Marketing Kit",
         "description": "Publish this business on your website using our embed code, or simply download a complete HTML file of the website. This is a great option if you want to host the business website directly on your own domain. All views are tracked to your unique partner account."
       },
       "copyLinkTooltip": {
